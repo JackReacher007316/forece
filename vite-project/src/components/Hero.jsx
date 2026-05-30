@@ -203,6 +203,22 @@ const Hero = () => {
         </motion.div>
       </motion.div>
 
+      {/* Scroll down indicator */}
+      <motion.a
+        href="#roadmap"
+        className="scroll-indicator"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 2, duration: 1 }}
+        onClick={(e) => {
+          e.preventDefault()
+          document.getElementById('roadmap')?.scrollIntoView({ behavior: 'smooth' })
+        }}
+      >
+        <span className="scroll-text">Explore Roadmap</span>
+        <span className="scroll-arrow">↓</span>
+      </motion.a>
+
     </div>
   )
 }

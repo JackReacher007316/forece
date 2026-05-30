@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap');
+
+.navbar {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  height: 72px;
+  padding: 0 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  background: rgba(6, 11, 20, 0.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  z-index: 1000;
+  border-bottom: 1px solid rgba(0, 200, 255, 0.1);
+}
+
+/* ── Logo ─────────────────────────────────── */
+.nav-logo {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.05em;
+  color: #fff;
+  line-height: 1;
+  pointer-events: all;
+}
+
+.logo-bracket {
+  color: rgba(0, 200, 255, 0.5);
+  font-weight: 400;
+}
+
+.logo-slash {
+  color: #00C8FF;
+  font-weight: 400;
+}
+
+/* ── Links ────────────────────────────────── */
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links li {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  position: relative;
+  transition: color 0.3s ease;
+  pointer-events: all;
+}
+
+/* underline: cyan glow on hover */
+.nav-links li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, #00C8FF, #7B61FF);
+  box-shadow: 0 0 8px rgba(0, 200, 255, 0.4);
+  transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-links li:hover {
+  color: #fff;
+}
+
+.nav-links li:hover::after {
+  width: 100%;
+}

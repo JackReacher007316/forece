@@ -1,0 +1,370 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+/* ── ECE Palette ─────────────────────────── */
+:root {
+  --ece-cyan:       #00C8FF;
+  --ece-purple:     #7B61FF;
+  --ece-green:      #00E676;
+  --ece-amber:      #FFB300;
+  --ece-dark:       #060b14;
+  --ece-navy:       #0d1527;
+  --ece-slate:      #1a2340;
+  --ece-cyan-glow:  rgba(0, 200, 255, 0.45);
+  --ece-cyan-glow2: rgba(0, 200, 255, 0.15);
+  --ece-purple-glow: rgba(123, 97, 255, 0.3);
+}
+
+/* ── Hero ────────────────────────────────── */
+.hero {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: var(--ece-dark);
+}
+
+/* Cyan / purple top accent — like a PCB trace */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 5%, var(--ece-cyan) 30%, var(--ece-purple) 50%, var(--ece-cyan) 70%, transparent 95%);
+  z-index: 10;
+  box-shadow: 0 0 12px var(--ece-cyan-glow), 0 0 30px var(--ece-cyan-glow2);
+  animation: traceGlow 4s ease-in-out infinite;
+}
+
+@keyframes traceGlow {
+  0%, 100% { opacity: 0.7; }
+  50%      { opacity: 1; }
+}
+
+/* ── Circuit grid overlay ────────────────── */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image:
+    linear-gradient(rgba(0, 200, 255, 0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 200, 255, 0.3) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+/* ── Canvas ── */
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+}
+
+/* ── Navbar above canvas ── */
+.hero > div:first-of-type {
+  position: relative;
+  z-index: 10;
+}
+
+/* ── Hero content above canvas ── */
+.hero-content {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.hero-content .left,
+.hero-content .right {
+  pointer-events: all;
+}
+
+/* ── Vignette — dark edges ───────────────── */
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 30%, rgba(6, 11, 20, 0.5) 70%, rgba(6, 11, 20, 0.88) 100%);
+}
+
+/* ── Bottom glow — oscilloscope screen bleed ── */
+.fog {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 30%;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(6, 11, 20, 0.95) 0%,
+    rgba(6, 11, 20, 0.65) 30%,
+    rgba(0, 200, 255, 0.03) 65%,
+    transparent 100%
+  );
+}
+
+/* ── Scan lines — like an old CRT oscilloscope ── */
+.scanline {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 200, 255, 0.008) 3px,
+    rgba(0, 200, 255, 0.008) 4px
+  );
+}
+
+/* ── Signal wave decoration — animated sine ── */
+.signal-wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 11;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--ece-cyan) 15%,
+    var(--ece-purple) 35%,
+    var(--ece-green) 55%,
+    var(--ece-cyan) 75%,
+    transparent 100%
+  );
+  animation: signalPulse 3s ease-in-out infinite;
+  box-shadow: 0 0 10px var(--ece-cyan-glow2), 0 -2px 20px var(--ece-cyan-glow2);
+}
+
+@keyframes signalPulse {
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 0.85; }
+}
+
+/* ── Circuit watermark ───────────────────── */
+.circuit-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 22vw;
+  color: rgba(0, 200, 255, 0.02);
+  z-index: 2;
+  pointer-events: none;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  user-select: none;
+}
+
+/* ── Left panel ──────────────────────────── */
+.left {
+  position: absolute;
+  bottom: 50px;
+  left: 55px;
+  width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  z-index: 10;
+}
+
+.st-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--ece-cyan);
+  text-transform: uppercase;
+  padding-left: 1.6rem;
+  position: relative;
+}
+
+.st-eyebrow::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.2rem;
+  height: 2px;
+  background: var(--ece-cyan);
+  box-shadow: 0 0 6px var(--ece-cyan-glow);
+}
+
+.right-eyebrow {
+  color: var(--ece-purple);
+}
+
+.right-eyebrow::before {
+  background: var(--ece-purple);
+  box-shadow: 0 0 6px var(--ece-purple-glow);
+}
+
+.st-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 60px;
+  color: #fff;
+  text-transform: uppercase;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-shadow:
+    0 0 30px var(--ece-cyan-glow2),
+    0 0 60px rgba(0, 200, 255, 0.06);
+}
+
+.st-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.02em;
+  position: relative;
+}
+
+.st-btn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 16px 32px;
+  background-color: transparent;
+  color: var(--ece-cyan);
+  border: 1.5px solid rgba(0, 200, 255, 0.4);
+  border-radius: 0;
+  cursor: pointer;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.st-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--ece-cyan), var(--ece-purple));
+  transform: translateX(-105%) skewX(-8deg);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: -1;
+}
+
+.st-btn:hover {
+  border-color: var(--ece-cyan);
+  color: #fff;
+  box-shadow: 0 0 20px var(--ece-cyan-glow2), 0 0 40px rgba(123, 97, 255, 0.1);
+}
+
+.st-btn:hover::after {
+  transform: translateX(0) skewX(-8deg);
+}
+
+/* ── Right panel ─────────────────────────── */
+.right {
+  position: absolute;
+  bottom: 100px;
+  right: -50px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 10;
+}
+
+.right::before {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--ece-purple), var(--ece-cyan));
+  margin-bottom: -10px;
+  box-shadow: 0 0 8px var(--ece-purple-glow);
+}
+
+.right .st-title {
+  font-size: 50px;
+  width: 470px;
+}
+
+.st-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  width: 420px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.48);
+  letter-spacing: 0.02em;
+}
+
+/* ── Title glow animation ────────────────── */
+@keyframes titleGlow {
+  0%, 100% {
+    text-shadow:
+      0 0 30px var(--ece-cyan-glow2),
+      0 0 60px rgba(0, 200, 255, 0.06);
+  }
+  50% {
+    text-shadow:
+      0 0 40px var(--ece-cyan-glow),
+      0 0 80px rgba(0, 200, 255, 0.12),
+      0 0 120px rgba(123, 97, 255, 0.06);
+  }
+}
+
+.left .st-title {
+  animation: titleGlow 5s ease-in-out infinite;
+}
+
+/* ── Blinking cursor after eyebrow — like a terminal ── */
+.st-eyebrow::after {
+  content: '▋';
+  font-size: 11px;
+  color: var(--ece-cyan);
+  animation: blink 1.2s step-end infinite;
+  margin-left: 4px;
+  opacity: 0.7;
+}
+
+.right-eyebrow::after {
+  color: var(--ece-purple);
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 0.7; }
+  50%      { opacity: 0; }
+}
+
+/* ── Data readout decoration ─────────────── */
+.data-readout {
+  position: absolute;
+  top: 100px;
+  right: 60px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: rgba(0, 200, 255, 0.2);
+  z-index: 8;
+  pointer-events: none;
+  text-align: right;
+  line-height: 2;
+  user-select: none;
+}

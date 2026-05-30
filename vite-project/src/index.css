@@ -1,0 +1,19 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  background: #060b14;
+  overflow-x: hidden;
+}
+
+body {
+  cursor: default;
+}
+
+::selection {
+  background: rgba(0, 200, 255, 0.25);
+  color: #fff;
+}
